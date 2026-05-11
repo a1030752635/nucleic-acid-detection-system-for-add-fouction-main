@@ -175,11 +175,11 @@
 
 <script>
 import {onMounted, reactive, ref} from "vue";
-import {batchQueryCompareResults} from "../api/batchSearch";
+import {batchQueryCompareResults} from "@/api/batchSearch";
 import {ElMessage} from "element-plus";
-import {createNoInspectHistory} from "../api/stageShouldCheckUpload";
-import {downloadBatchCheckReport} from "../api/download";
-import router from "../router";
+import {createNoInspectHistory} from "@/api/stageShouldCheckUpload";
+import {downloadBatchCheckReport} from "@/api/download";
+import router from "@/router";
 import {DownloadHistoryForManyTemplate, DownloadShouldInspectionTemplate} from "../api/download";
 // import {DownloadHistoryForManyReport, DownloadHistoryForOneReport} from "../api/download";
 

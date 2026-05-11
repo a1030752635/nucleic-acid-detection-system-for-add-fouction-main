@@ -87,7 +87,7 @@
 
 <script>
 import {ref, reactive, onMounted, computed, onBeforeMount} from "vue";
-import {getIsAllowUpload} from "../api/upload";
+import {getIsAllowUpload} from "@/api/upload";
 import {useStore, mapState} from "vuex";
 
 import storage from "../utils/storage.js";

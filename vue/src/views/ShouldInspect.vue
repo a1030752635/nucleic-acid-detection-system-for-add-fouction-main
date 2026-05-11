@@ -248,7 +248,7 @@ import {
   deleteErrorInspect,
 } from "../api/shouldInspect";
 import {DownloadShouldInspectionReport, DownloadShouldInspectionTemplate} from "../api/download";
-import router from "../router";
+import router from "@/router";
 
 export default {
   name: "shouldinspect",

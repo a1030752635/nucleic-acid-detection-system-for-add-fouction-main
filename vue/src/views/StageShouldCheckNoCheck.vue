@@ -171,11 +171,11 @@
 import {onActivated, onMounted, reactive, ref} from "vue";
 // import {getSearchFormData} from "../api/inspected";
 
-import {getNoInspectHistoryData} from "../api/stageShouldCheckNoCheck";
+import {getNoInspectHistoryData} from "@/api/stageShouldCheckNoCheck";
 import {ElMessage, ElMessageBox} from "element-plus";
-import {downloadBatchCheckReport} from "../api/download";
-import {updateStateShouldNoCheckById, getNoInspectHistoryByIdNumber} from "../api/stageShouldCheckNoCheck";
-import router from "../router";
+import {downloadBatchCheckReport} from "@/api/download";
+import {updateStateShouldNoCheckById, getNoInspectHistoryByIdNumber} from "@/api/stageShouldCheckNoCheck";
+import router from "@/router";
 
 export default {
   name: "stageShouldCheckNoCheck",

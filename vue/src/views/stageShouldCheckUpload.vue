@@ -192,8 +192,8 @@ import {
   updateStateShouldCheckById,
   createNoInspectHistory
 } from "../api/stageShouldCheckUpload"
-import router from "../router";
-import storage from "../utils/storage";
+import router from "@/router";
+import storage from "@/utils/storage";
 import {DownloadShouldInspectionTemplate, DownloadStageTemplate} from "../api/download";
 
 export default {

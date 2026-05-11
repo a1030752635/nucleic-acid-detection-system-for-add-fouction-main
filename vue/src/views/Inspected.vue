@@ -61,7 +61,7 @@
 import {ref, reactive, onMounted} from "vue";
 import {getTodayAllRealCheckData, getSearchFormData} from "../api/inspected";
 import {DownloadInspectionReport} from "../api/download"
-import router from "../router";
+import router from "@/router";
 export default {
   name: "inspected",
   setup() {

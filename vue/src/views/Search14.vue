@@ -92,7 +92,7 @@
 import {ref, reactive, onMounted} from "vue";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {getInspectedTableData, getSearchFormDataByTime} from "../api/search14"
-import router from "../router";
+import router from "@/router";
 // import {DownloadHistoryForOneReport, DownloadNoInspectionReport} from "../api/download";
 
 export default {

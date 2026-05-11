@@ -38,11 +38,11 @@
 
 <script>
 import {ref, reactive, onMounted, computed, onBeforeMount} from "vue";
-import {getIsAllowUpload} from "../api/upload";
+import {getIsAllowUpload} from "@/api/upload";
 import {useStore, mapState} from "vuex";
 
 import storage from "../utils/storage.js";
-import router from "../router";
+import router from "@/router";
 import {ElMessage} from "element-plus";
 import {useRoute} from "vue-router";
 

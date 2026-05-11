@@ -231,7 +231,7 @@ import {
   editSaveNoInspect,
 } from "../api/noIspect";
 import {DownloadNoInspectionReport} from "../api/download";
-import router from "../router";
+import router from "@/router";
 
 export default {
   name: "noinspect",

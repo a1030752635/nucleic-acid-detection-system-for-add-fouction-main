@@ -72,7 +72,7 @@ import { reactive, ref } from "vue";
 import VueCropper from "vue-cropperjs";
 import "cropperjs/dist/cropper.css";
 import avatar from "../assets/img/man.png";
-import {resetpassword} from "../api/login";
+import {resetpassword} from "@/api/login";
 import {ElMessage} from "element-plus";
 export default {
   name: "user",

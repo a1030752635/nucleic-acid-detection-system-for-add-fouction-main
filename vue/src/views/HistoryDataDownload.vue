@@ -104,10 +104,10 @@
 
 import {ElMessage} from "element-plus";
 import {onMounted, reactive} from "vue";
-import {downloadHistoryStageReport} from "../api/download";
+import {downloadHistoryStageReport} from "@/api/download";
 import Schart from "vue-schart";
-import {getWeekStatistics} from "../api/historyDataDownload";
-import router from "../router";
+import {getWeekStatistics} from "@/api/historyDataDownload";
+import router from "@/router";
 
 export default {
   name: "HistoryDataDownload",
