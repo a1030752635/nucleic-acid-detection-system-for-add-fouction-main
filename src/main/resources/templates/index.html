@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>核酸应检表信息</title>
+    <!-- 项目启动之后实际生效的是th:href，href里面的在项目里面不生效了，但是设置成这样直接浏览器打开的时候会生效，方便我调页面-->
+    <link rel="stylesheet" href="../static/css/index.css" th:href="@{/static/css/index.css}">
+    <script type="text/javascript" src="../static/js/jquery-2.1.1.min.js" th:src="@{/static/js/jquery-2.1.1.min.js}"></script>
+</head>
+<body>
+    <input id="findAll" type="button" value="查询全部应检表"/>
+    <a href="/user/toUploadPage" class="skip"><input type="button" value="应检表上传"/></a>
+    <a href="/user/toPhonePage" class="skip"><input type="button" value="实检表页"/></a>
+    <a href="/user/toUpPage" class="skip"><input type="button" value="应检未检页"/></a>
+<table>
+    <tr>
+        <th>姓名</th>
+        <th>状态</th>
+        <th>手机号</th>
+        <th>身份证</th>
+    </tr>
+    <tbody id="userTable"></tbody>
+</table>
+
+<script type="text/javascript">
+
+    $("#findAll").click(function (){
+        $.ajax({
+            type:"POST",
+            url:"/getShouldInspectTableData",
+            data:{ currentPage:1,
+                    pageSize:10},
+            success:function (list){
+                var html;
+                console.log("应检表数据" + list.records)
+                for(var i=0;i<list.records.length;i++){
+                    html+="<tr><td>"+list.records[i].name+
+                        "</td><td>"+list.records[i].status+
+                        "</td><td>"+list.records[i].phone+
+                        "</td><td>"+list.records[i].idNumber+"</td></tr>"
+                }
+                $("#userTable").html(html);
+            }
+        })
+    })
+</script>
+</body>
+</html>

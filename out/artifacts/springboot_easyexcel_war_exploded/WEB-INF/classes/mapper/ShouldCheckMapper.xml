@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qust.mapper.ShouldCheckMapper">
+    
+    <resultMap id="BaseResultMap" type="com.qust.pojo.ShouldCheck">
+        <id property="id" column="id" jdbcType="OTHER"/>
+        <result property="department" column="department" jdbcType="VARCHAR"/>
+        <result property="grade" column="grade" jdbcType="VARCHAR"/>
+        <result property="studentId" column="student_id" jdbcType="VARCHAR"/>
+        <result property="name" column="name" jdbcType="VARCHAR"/>
+        <result property="idNumber" column="id_number" jdbcType="VARCHAR"/>
+        <result property="identity" column="identity" jdbcType="VARCHAR"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="atime" column="atime" jdbcType="DATE"/>
+        <result property="note" column="note" jdbcType="VARCHAR"/>
+        <result property="mtime" column="mtime" jdbcType="TIMESTAMP"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="reason" column="reason" jdbcType="VARCHAR"/>
+        <result property="campus" column="campus" jdbcType="VARCHAR"/>
+        <result property="deleteFlag" column="delete_flag" jdbcType="VARCHAR"/>
+        <result property="isSchool" column="is_school" jdbcType="VARCHAR"/>
+        <result property="isTomorrow" column="is_tomorrow" jdbcType="VARCHAR"/>
+        <result property="track" column="track" jdbcType="VARCHAR"/>
+    </resultMap>
+    
+    <!-- 插入补检数据 -->
+    <insert id="insertMendCheck">
+        INSERT INTO
+            should_check(department, grade, student_id, name, id_number, identity, phone, atime, note)
+        SELECT
+            department, grade, student_id, name, id_number, identity, phone, DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) AS atime, note
+        FROM
+            should_check
+        WHERE id_number IN (SELECT id_number FROM should_check WHERE is_tomorrow = '是'
+        
+            AND atime = DATE_ADD(CURRENT_DATE(), INTERVAL -2 DAY)
+        
+            <if test="identity != null"> AND identity = #{identity} </if>
+        
+            <if test="department != null"> AND department = #{department} </if>
+        
+        )
+        AND id_number NOT IN (SELECT id_number FROM should_check WHERE atime = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
+        
+            <if test="identity != null"> AND identity = #{identity} </if>
+        
+            <if test="department != null"> AND department = #{department} </if>
+         )
+    </insert>
+    
+    <!-- 对某天的数据进行去重 -->
+    <update id="removeRepeat">
+        DELETE
+        	should_check
+		FROM
+			should_check,
+			(
+				SELECT
+					MIN(id) AS id
+				FROM
+					should_check
+				WHERE
+					atime = #{date}
+				GROUP BY
+					id_number
+				HAVING
+					COUNT(1) > 1
+			) AS tmp
+		WHERE should_check.id = tmp.id;
+    </update>
+    
+</mapper>

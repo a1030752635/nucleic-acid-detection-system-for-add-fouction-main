@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>应检未检列表页</title>
+    <!-- 项目启动之后实际生效的是th:href，href里面的在项目里面不生效了，但是设置成这样直接浏览器打开的时候会生效，方便我调页面-->
+    <link rel="stylesheet" href="../static/css/index.css" th:href="@{/static/css/index.css}">
+    <script type="text/javascript" src="../static/js/jquery-2.1.1.min.js" th:src="@{/static/js/jquery-2.1.1.min.js}"></script>
+</head>
+<body>
+<a href="/user/toIndex"><input type="button" value="返回主页"/></a>
+<input id="findAll" type="button" value="查询全部"/>
+<!--<a href="/up/toUploadPage" class="skip"><input type="button" value="应检未检数据"/></a>-->
+<a href="/exportNoShouldCheck" class="skip"><input type="button" value="导出应检未检数据"/></a>
+<table>
+    <tr>
+        <th>姓名</th>
+        <th>手机</th>
+    </tr>
+    <tbody id="upTable"></tbody>
+</table>
+
+<script type="text/javascript">
+
+    $("#findAll").click(function (){
+        $.ajax({
+            type:"GET",
+            url:"/createNoInspectToday",
+            data:{},
+            success:function (list){
+
+                var html;
+                for(var i=0;i<list.data.length;i++){
+                    html+="<tr><td>"+list.data[i].name+
+                        "</td><td>"+list.data[i].phone+"</td></tr>"
+                }
+                $("#upTable").html(html);
+            }
+        })
+    })
+</script>
+</body>
+</html>

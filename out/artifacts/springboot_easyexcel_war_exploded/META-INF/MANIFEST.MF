@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Created-By: IntelliJ IDEA
+Built-By: e
+Build-Jdk: 11.0.14
+Implementation-Version: 1.0.0
+Implementation-Vendor-Id: com.qust
+Main-Class: ${start-class}
+
